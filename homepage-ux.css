@@ -130,10 +130,10 @@
 .home-process-step small { display: block; margin-top: .45rem; color: rgba(255,255,255,.66); line-height: 1.5; }
 
 .home-solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.home-solution-card { display: flex; min-height: 150px; flex-direction: column; justify-content: space-between; padding: 1.35rem; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: rgba(255,255,255,.08); color: #fff; text-decoration: none; transition: background .2s ease, transform .2s ease; }
-.home-solution-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.15); }
-.home-solution-card h3 { margin: 0; font-size: 1.06rem; }
-.home-solution-card p { margin: .55rem 0 0; color: rgba(255,255,255,.7); font-size: .87rem; line-height: 1.65; }
+.home-solution-card { display: flex; min-height: 150px; flex-direction: column; justify-content: space-between; padding: 1.35rem; border: 1px solid var(--home-blue-800); border-radius: 12px; background: var(--home-blue-950); color: #fff; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.home-solution-card:hover { transform: translateY(-4px); background: var(--home-blue-900); }
+.home-solution-card h3 { margin: 0; color: #fff; font-size: 1.06rem; }
+.home-solution-card p { margin: .55rem 0 0; color: rgba(255,255,255,.88); font-size: .87rem; line-height: 1.65; }
 .home-solution-link { margin-top: 1rem; color: #fbbf24; font-size: .82rem; font-weight: 900; }
 
 .home-industry-grid,
@@ -184,6 +184,10 @@
 .home-final-cta h2 { margin: 0; color: #fff; font-size: clamp(1.7rem, 3vw, 2.5rem); }
 .home-final-cta p { max-width: 680px; margin: .75rem 0 0; color: rgba(255,255,255,.76); line-height: 1.8; }
 .home-final-cta-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.home-final-cta .home-button-primary { background: #fbbf24; color: #172033; }
+.home-final-cta .home-button-primary:hover { background: #fcd34d; }
+.home-final-cta .home-button-whatsapp { background: #15803d !important; color: #fff !important; }
+.home-final-cta .home-button-whatsapp:hover { background: #166534 !important; }
 
 .home-footer { color: rgba(255,255,255,.78); background: #071225; }
 .home-footer-grid { display: grid; grid-template-columns: 1.1fr .8fr .8fr; gap: 2rem; padding: 3.5rem 0 2rem; }
