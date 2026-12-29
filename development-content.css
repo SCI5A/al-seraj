@@ -17,9 +17,10 @@
 .development-card h3{margin:.35rem 0 .5rem;color:var(--dev-ink);font-size:1.05rem;line-height:1.35}
 .development-card p{margin:0;color:var(--dev-muted);line-height:1.7;font-size:.92rem}
 html[data-theme="dark"] .development-population,.content-shell[data-theme="dark"] .development-population{color:#e6f2f4;border-color:#365466}
-html[data-theme="dark"] .development-population h2,.content-shell[data-theme="dark"] .development-population h2,.html[data-theme="dark"] .development-card h3{color:#e6f2f4}
+html[data-theme="dark"] .development-population h2,.content-shell[data-theme="dark"] .development-population h2,html[data-theme="dark"] .development-card h3,.content-shell[data-theme="dark"] .development-card h3{color:#e6f2f4}
 html[data-theme="dark"] .development-population__head p,.content-shell[data-theme="dark"] .development-population__head p,html[data-theme="dark"] .development-card p,.content-shell[data-theme="dark"] .development-card p{color:#bfd0d8}
 html[data-theme="dark"] .development-card,.content-shell[data-theme="dark"] .development-card{background:#111f2d;border-color:#365466}
 html[data-theme="dark"] .development-card img,.content-shell[data-theme="dark"] .development-card img{background:#162d3d}
+html[data-theme="dark"] .development-card__caption,.content-shell[data-theme="dark"] .development-card__caption{background:#162d3d;border-color:#365466;color:#bfd0d8}
 @media(max-width:760px){.development-population__head{grid-template-columns:1fr;gap:1rem}.development-population__cta{justify-self:start}.development-population__grid{grid-template-columns:1fr}.development-card img{height:180px}}
 @media(prefers-reduced-motion:reduce){.development-population__cta{scroll-behavior:auto}}
