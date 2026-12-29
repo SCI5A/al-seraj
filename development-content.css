@@ -12,6 +12,7 @@
 .development-population__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .development-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--dev-line);border-radius:.85rem;background:var(--dev-surface);overflow:hidden;box-shadow:0 8px 20px rgba(15,39,66,.06)}
 .development-card img{display:block;width:100%;height:150px;object-fit:cover;background:var(--dev-mist)}
+.development-card__caption{margin:0;padding:.65rem .85rem;background:var(--dev-mist);border-bottom:1px solid var(--dev-line);color:var(--dev-muted);font-size:.78rem;line-height:1.6}
 .development-card__body{display:flex;flex:1;flex-direction:column;padding:1rem}
 .development-card h3{margin:.35rem 0 .5rem;color:var(--dev-ink);font-size:1.05rem;line-height:1.35}
 .development-card p{margin:0;color:var(--dev-muted);line-height:1.7;font-size:.92rem}
