@@ -108,7 +108,7 @@
 
 .home-capability-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .home-capability-card { padding: 1.4rem; border: 1px solid var(--home-border); border-radius: 12px; background: var(--home-surface); box-shadow: var(--home-shadow-soft); }
-.home-capability-index { color: var(--home-gold-500); font-size: .85rem; font-weight: 900; letter-spacing: .12em; }
+.home-capability-index { color: #8a5a00; font-size: .85rem; font-weight: 900; letter-spacing: .12em; }
 .home-capability-card h3 { margin: .7rem 0 0; color: var(--home-blue-900); font-size: 1rem; }
 .home-capability-card p { margin: .35rem 0 0; color: var(--home-muted); font-size: .88rem; line-height: 1.65; }
 
