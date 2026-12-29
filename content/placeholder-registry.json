@@ -322,10 +322,10 @@
       "placeholder_id": "PH-TXT-projects.html-3",
       "page": "/projects.html",
       "section": "development population section/card",
-      "current_placeholder": "DEMO_PLACEHOLDER",
-      "replacement_required": "APPROVED_CONTENT_OR_VISUAL_REQUIRED",
-      "asset_type": "TEXT_CARD",
-      "status": "PENDING"
+      "current_placeholder": "REPLACED_WITH_REAL_ASSET",
+      "replacement_required": "NONE",
+      "asset_type": "REAL_PHOTOGRAPH_WITH_SAFE_DESCRIPTION",
+      "status": "INTEGRATED_PENDING_OWNER_REVIEW"
     },
     {
       "placeholder_id": "PH-TXT-service-consulting.html-1",
@@ -1078,10 +1078,10 @@
       "placeholder_id": "PH-TXT-en-projects.html-3",
       "page": "/en/projects.html",
       "section": "development population section/card",
-      "current_placeholder": "DEMO_PLACEHOLDER",
-      "replacement_required": "APPROVED_CONTENT_OR_VISUAL_REQUIRED",
-      "asset_type": "TEXT_CARD",
-      "status": "PENDING"
+      "current_placeholder": "REPLACED_WITH_REAL_ASSET",
+      "replacement_required": "NONE",
+      "asset_type": "REAL_PHOTOGRAPH_WITH_SAFE_DESCRIPTION",
+      "status": "INTEGRATED_PENDING_OWNER_REVIEW"
     },
     {
       "placeholder_id": "PH-TXT-en-service-consulting.html-1",

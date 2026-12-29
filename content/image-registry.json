@@ -475,11 +475,11 @@
       "image_id": "IMG-DEMO-PROJECTS-04",
       "route": "/projects.html",
       "section": "development population module",
-      "current_asset": "images/development/images/development/demo-equipment.png",
-      "replacement_required": "APPROVED_REAL_VISUAL_REQUIRED",
-      "dimensions": "1600x900",
-      "status": "PENDING",
-      "alt": "صورة تجريبية تطويرية: إطار التشغيل والاختبار"
+      "current_asset": "images/real-engineering-site-supervisor.png",
+      "replacement_required": "NONE",
+      "dimensions": "2368x1776",
+      "status": "INTEGRATED_REAL_ASSET",
+      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph"
     },
     {
       "image_id": "IMG-DEMO-SERVICE-CONSULTING-01",
@@ -1595,11 +1595,11 @@
       "image_id": "IMG-DEMO-EN-PROJECTS-04",
       "route": "/en/projects.html",
       "section": "development population module",
-      "current_asset": "images/development/demo-equipment.png",
-      "replacement_required": "APPROVED_REAL_VISUAL_REQUIRED",
-      "dimensions": "1600x900",
-      "status": "PENDING",
-      "alt": "Development placeholder: Commissioning frame"
+      "current_asset": "images/real-engineering-site-supervisor.png",
+      "replacement_required": "NONE",
+      "dimensions": "2368x1776",
+      "status": "INTEGRATED_REAL_ASSET",
+      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph"
     },
     {
       "image_id": "IMG-DEMO-EN-SERVICE-CONSULTING-01",
