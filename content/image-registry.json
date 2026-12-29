@@ -475,11 +475,13 @@
       "image_id": "IMG-DEMO-PROJECTS-04",
       "route": "/projects.html",
       "section": "development population module",
-      "current_asset": "images/real-engineering-site-supervisor.png",
+      "current_asset": "images/real-engineering-site-supervisor.webp",
       "replacement_required": "NONE",
       "dimensions": "1776x2368",
       "status": "INTEGRATED_REAL_ASSET",
-      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph"
+      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph",
+      "format": "webp",
+      "optimized_for_mobile": true
     },
     {
       "image_id": "IMG-DEMO-SERVICE-CONSULTING-01",
@@ -1595,11 +1597,13 @@
       "image_id": "IMG-DEMO-EN-PROJECTS-04",
       "route": "/en/projects.html",
       "section": "development population module",
-      "current_asset": "images/real-engineering-site-supervisor.png",
+      "current_asset": "images/real-engineering-site-supervisor.webp",
       "replacement_required": "NONE",
       "dimensions": "1776x2368",
       "status": "INTEGRATED_REAL_ASSET",
-      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph"
+      "alt": "صورة توثيقية ميدانية مقدمة من الشركة / Company-supplied documentary field photograph",
+      "format": "webp",
+      "optimized_for_mobile": true
     },
     {
       "image_id": "IMG-DEMO-EN-SERVICE-CONSULTING-01",
