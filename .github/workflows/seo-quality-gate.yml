@@ -1,0 +1,172 @@
+name: SEO Validation – Pull Request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: seo-quality-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  seo-quality-gate:
+    name: SEO Quality Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate localization, canonical and Sitemap coverage
+        run: python3 scripts/validate-seo-localization.py
+
+      - name: Start local PR preview server
+        shell: bash
+        run: |
+          set -eu
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/al-seraj-http.log 2>&1 &
+          echo $! > /tmp/al-seraj-http.pid
+          python3 - <<'PY'
+          import time
+          from urllib.request import urlopen
+          for _ in range(30):
+              try:
+                  with urlopen('http://127.0.0.1:8765/', timeout=1) as response:
+                      if response.status == 200:
+                          raise SystemExit(0)
+              except Exception:
+                  time.sleep(1)
+          raise SystemExit('Local preview server did not become ready')
+          PY
+
+      - name: Validate local HTTP status and SEO targets
+        run: |
+          mkdir -p reports/seo
+          python3 scripts/validate-seo-http.py \
+            --base-url http://127.0.0.1:8765 \
+            --output reports/seo/current-results.json
+
+      - name: Retrieve latest successful main baseline when available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import io
+          import json
+          import os
+          import zipfile
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          root = f"https://api.github.com/repos/{os.environ['GH_REPOSITORY']}"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+
+          def get_json(url):
+              with urlopen(Request(url, headers=headers), timeout=15) as response:
+                  return json.load(response)
+
+          try:
+              runs = get_json(
+                  root + "/actions/workflows/seo-quality-gate.yml/runs"
+                  "?branch=main&status=success&per_page=20"
+              ).get("workflow_runs", [])
+              candidates = [
+                  run for run in runs
+                  if str(run.get("id")) != os.environ["CURRENT_RUN_ID"]
+                  and run.get("head_branch") == "main"
+              ]
+              if not candidates:
+                  print("No successful main baseline run is available.")
+                  raise SystemExit(0)
+
+              run = candidates[0]
+              artifacts = get_json(root + f"/actions/runs/{run['id']}/artifacts").get("artifacts", [])
+              artifacts = [
+                  artifact for artifact in artifacts
+                  if artifact.get("name", "").startswith("seo-quality-gate-")
+                  and not artifact.get("expired")
+              ]
+              if not artifacts:
+                  print("The latest successful main run has no usable SEO artifact.")
+                  raise SystemExit(0)
+
+              with urlopen(Request(artifacts[0]["archive_download_url"], headers=headers), timeout=30) as response:
+                  archive = zipfile.ZipFile(io.BytesIO(response.read()))
+              names = [name for name in archive.namelist() if name.endswith("current-results.json")]
+              if not names:
+                  print("The SEO artifact does not contain current-results.json.")
+                  raise SystemExit(0)
+              output = Path("reports/seo/previous-results.json")
+              output.write_bytes(archive.read(names[0]))
+              print(f"Retrieved baseline from successful main run {run['id']}.")
+          except Exception as exc:
+              print(f"Baseline retrieval unavailable; continuing without it: {exc}")
+          PY
+
+      - name: Compare with previous result
+        run: |
+          if [ -f reports/seo/previous-results.json ]; then
+            python3 scripts/compare-seo-results.py \
+              reports/seo/current-results.json \
+              reports/seo/previous-results.json \
+              reports/seo/regression-report.json
+          else
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          current = json.loads(Path('reports/seo/current-results.json').read_text())
+          result = {
+              'current_status': current.get('status'),
+              'previous_status': 'NOT_AVAILABLE',
+              'baseline_available': False,
+              'new_errors': current.get('errors', []),
+              'resolved_errors': [],
+              'current_error_count': len(current.get('errors', [])),
+              'previous_error_count': 0,
+              'regression': bool(current.get('errors')),
+          }
+          Path('reports/seo/regression-report.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result, indent=2))
+          if result['regression']:
+              raise SystemExit(1)
+          PY
+          fi
+
+      - name: Validate deployed HTTP status (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/validate-seo-http.py \
+            --base-url https://sci5a.github.io/al-seraj \
+            --output reports/seo/deployed-results.json
+
+      - name: Upload SEO reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-quality-gate-${{ github.run_id }}
+          path: reports/seo/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Stop local preview server
+        if: always()
+        shell: bash
+        run: |
+          if [ -f /tmp/al-seraj-http.pid ]; then
+            kill "$(cat /tmp/al-seraj-http.pid)" 2>/dev/null || true
+          fi
