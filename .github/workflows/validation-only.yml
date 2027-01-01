@@ -1,0 +1,104 @@
+name: Validation Only
+
+on:
+  push:
+    branches: ["fix/pages-asset-staging"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "al-seraj-validation-only"
+  cancel-in-progress: true
+
+jobs:
+  validate-only:
+    name: Validate staged static artifact
+    if: github.ref == 'refs/heads/fix/pages-asset-staging'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard target branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF_NAME}" = "fix/pages-asset-staging"
+          echo "Validated branch: ${GITHUB_REF_NAME}"
+          echo "Validated commit: ${GITHUB_SHA}"
+
+      - name: Checkout target commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Verify checked out commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          echo "Checkout verified at ${GITHUB_SHA}"
+
+      - name: Stage validation artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          rm -rf _site
+          mkdir -p _site
+
+          for directory in images icons en; do
+            if [[ ! -d "$directory" ]]; then
+              echo "::error::Required source directory is missing: $directory"
+              exit 1
+            fi
+          done
+
+          root_files=( *.html *.css *.js )
+          if (( ${#root_files[@]} == 0 )); then
+            echo "::error::No root static HTML/CSS/JavaScript files found"
+            exit 1
+          fi
+          cp -- "${root_files[@]}" _site/
+
+          public_files=( manifest.json robots.txt sitemap.xml )
+          for file in "${public_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::Required public file is missing: $file"
+              exit 1
+            fi
+            cp -- "$file" _site/
+          done
+
+          cp -a images _site/
+          cp -a icons _site/
+          cp -a en _site/
+
+      - name: Validate staged assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate-staged-assets.py _site
+
+      - name: Validate SEO and localization
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate-seo-localization.py
+
+      - name: Report artifact contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=$(find _site -type f | wc -l)
+          echo "Validated artifact file count: ${count}"
+          find _site -type f -printf '%P\n' | sort
+
+      - name: Upload validation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-seraj-validation-only-${{ github.sha }}
+          path: _site
+          if-no-files-found: error
+          retention-days: 7
