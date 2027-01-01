@@ -34,16 +34,47 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Stage approved static artifact
+        shell: bash
         run: |
-          set -eu
+          set -euo pipefail
+          shopt -s nullglob
+
           rm -rf _site
-          mkdir -p _site/icons _site/images
-          cp index.html manifest.json robots.txt sitemap.xml content-pages.css theme-language.js homepage-ux.css homepage-menu.js _site/
-          cp services.html solutions.html articles.html contact.html privacy-policy.html about.html industries.html projects.html capabilities.html pharmaceutical-manufacturing.html _site/
-          cp service-*.html solution-*.html article-*.html _site/
-          cp -r en _site/en
-          cp icons/* _site/icons/
-          cp images/logo.jpg _site/images/
+          mkdir -p _site
+
+          for directory in images icons en; do
+            if [[ ! -d "$directory" ]]; then
+              echo "::error::Required source directory is missing: $directory"
+              exit 1
+            fi
+          done
+
+          root_files=( *.html *.css *.js )
+          if (( ${#root_files[@]} == 0 )); then
+            echo "::error::No root static HTML/CSS/JavaScript files found"
+            exit 1
+          fi
+          cp -- "${root_files[@]}" _site/
+
+          public_files=( manifest.json robots.txt sitemap.xml )
+          for file in "${public_files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::Required public file is missing: $file"
+              exit 1
+            fi
+            cp -- "$file" _site/
+          done
+
+          cp -a images _site/
+          cp -a icons _site/
+          cp -a en _site/
+
+      - name: Validate staged assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate-staged-assets.py _site
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
